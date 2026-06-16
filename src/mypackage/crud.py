@@ -19,6 +19,10 @@ def get_user_by_email(db: Session, email: str):
     return db.exec(statement).first()
 
 
+def get_user_by_id(db: Session, user_id: int):
+    return db.get(models.User, user_id)
+
+
 def create_user(db: Session, user: schemas.UserCreate):
     db_user = models.User(**user.model_dump())
     db.add(db_user)

@@ -17,6 +17,17 @@ def read_users(
     return users
 
 
+@router.get("/users/{user_id}", response_model=schemas.User)
+def read_user(user_id: int, db: Session = Depends(database.get_session)):
+    db_user = crud.get_user_by_id(db, user_id)
+    if db_user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"User with id '{user_id}' not found",
+        )
+    return db_user
+
+
 @router.post(
     "/users/",
     response_model=schemas.User,

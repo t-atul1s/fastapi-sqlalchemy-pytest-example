@@ -83,3 +83,19 @@ def test_create_item_for_user(client):
     response = client.post(f"/api/users/{user_id + 1}/items/", json=item)
     assert response.status_code == 404
     assert response.json()["detail"] == "User with id '2' not found"
+
+
+def test_get_user_by_id(client):
+    response = client.get("/api/users/1")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["id"] == 1
+    assert body["email"] == "test@example.com"
+    assert "password" not in body
+    assert body["is_active"]
+
+
+def test_get_user_by_id_not_found(client):
+    response = client.get("/api/users/999")
+    assert response.status_code == 404
+    assert response.json()["detail"] == "User with id '999' not found"
